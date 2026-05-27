@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Create Account</h2>
+
+    {% if request.query_params.get('error') %}
+        <p style="
+            color: #ff4d4f;
+            background: #ffecec;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+        ">
+            {{ request.query_params.get('error') }}
+        </p>
+    {% endif %}
+    <form method="post" action="/register">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email address" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button>Register</button>
+    </form>
+
+    <p>Already have account? <a href="/">Login</a></p>
+</div>
+
+</body>
+</html>
